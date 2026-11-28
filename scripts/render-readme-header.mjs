@@ -12,20 +12,15 @@ const header = `
     width:1280px; height:384px; padding:52px 64px; gap:46px; overflow:hidden;
     border:1px solid #5a4a31; border-radius:20px;
     color:#f5efe2; background:linear-gradient(110deg,#15120e 5%,#211b12 62%,#302312 100%);">
-  <div style="position:absolute; inset:0; background-image:
-      linear-gradient(to right,#d7a84a13 1px,transparent 1px),
-      linear-gradient(to bottom,#d7a84a13 1px,transparent 1px);
-      background-size:32px 32px;"></div>
   <div style="display:flex; position:relative; flex-direction:column; justify-content:center; width:480px;">
     <div style="display:flex; align-items:center; gap:22px;">
       <div style="display:flex; width:78px; height:78px; align-items:center; justify-content:center;
           border:1px solid #6c5433; border-radius:18px; background:#30251a;">
         <img src="${logoURL}" width="48" height="48" alt="">
       </div>
-      <div style="font-size:108px; font-weight:800; letter-spacing:-7px; line-height:1;">GIRL</div>
+      <div style="font-size:38px; font-weight:800; letter-spacing:-1.5px; line-height:1.05; white-space:nowrap;">GrammarInformed<br>RefactoringLanguage</div>
     </div>
-    <div style="font-size:32px; font-weight:600; line-height:1.22; margin-top:22px;">Code quality for<br>coding agents</div>
-    <div style="font-size:21px; color:#c7b89d; margin-top:19px;">Grammar-Informed Refactoring Language</div>
+    <div style="font-size:28px; font-weight:600; color:#c7b89d; line-height:1.22; margin-top:26px;">Code quality for coding agents</div>
   </div>
   <div style="display:flex; position:relative; flex-direction:column; width:568px;
       border:1px solid #745834; border-radius:16px; background:#11100d; overflow:hidden;">
