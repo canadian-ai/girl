@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	Version    = "0.1.56"
+	Version    = "0.1.57"
 	Commit     = "unknown"
 	BuiltAt    = "unknown"
 	GrpVersion = "0.1"
