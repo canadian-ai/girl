@@ -14,7 +14,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
           check-latest: true
 
       - name: Build
@@ -56,7 +56,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
           check-latest: true
 
       - name: Scale tests (10x synthetic monorepo + Go standard library)
