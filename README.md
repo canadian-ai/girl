@@ -1,19 +1,21 @@
-<h1 align="center">
-  <img src="docs/readme-header.png" alt="GIRL — Grammar-Informed Refactoring Language">
-</h1>
+# GRP — Grammar Refactoring Protocol
 
 <p align="center">
-  <a href="https://github.com/canadian-ai/girl/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=dark"><img alt="Latest GIRL release" src="https://shieldcn.dev/github/release/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=light"></picture></a>
+  <a href="https://github.com/canadian-ai/girl/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=dark"><img alt="Latest GRP implementation release" src="https://shieldcn.dev/github/release/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=light"></picture></a>
   <a href="https://github.com/canadian-ai/girl/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=dark&amp;workflow=ci.yml&amp;branch=master"><img alt="CI status for master" src="https://shieldcn.dev/github/ci/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=light&amp;workflow=ci.yml&amp;branch=master"></picture></a>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/license/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=dark"><img alt="Apache 2.0 license" src="https://shieldcn.dev/github/license/canadian-ai/girl.svg?variant=ghost&amp;size=xs&amp;mode=light"></picture></a>
 </p>
 
-**Code quality for coding agents.** GIRL scans a local repository and ranks the
+**Code quality for coding agents.** The GRP reference implementation scans a local repository and ranks the
 refactors worth doing first. Each finding includes the exact code span, a proposed
 fix, and verification commands from the repo. Give the results to Claude Code,
 Codex, OpenCode, or any agent that can run a CLI.
 
 [Quick start](#quick-start) · [Agent workflow](#agent-workflow) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+
+## Naming and compatibility
+
+GRP (Grammar Refactoring Protocol) is the canonical public name for the protocol and its reference implementation. Use **GRP by Canadian AI Solutions** in procurement materials, product communication and new documentation. The historical name GIRL (Grammar-Informed Refactoring Language) is retired from active branding; it remains in historical records and existing technical identifiers such as the `girl` executable, install paths, repository URLs and configuration contracts. Those identifiers remain supported; this naming transition changes no protocol behavior or compatibility. GRP is a software engineering capability, not a separate customer-facing product requirement.
 
 ## Quick start
 
@@ -30,9 +32,9 @@ findings by default. Use `--limit` to change the count or `-o json` to get
 structured output for an agent.
 
 <details>
-<summary>Try GIRL on a bundled Go example</summary>
+<summary>Try the GRP implementation on a bundled Go example</summary>
 
-From a clone of GIRL, run the command below.
+From a clone of this repository, run the command below.
 
 ```bash
 girl next examples/real-refactors/go-before --limit 1 --excerpt-lines 0
@@ -54,7 +56,7 @@ GIRL next: 1 of 1 locations (3 diagnostics, 1 files, all scope)
 3. Run `girl check --changed` to apply the repo’s quality gates and execute its verification commands.
 4. Run `girl next --changed` to confirm the finding is gone and review any remaining issues.
 
-GIRL analyzes Go, Rust, and JavaScript/TypeScript, including React. Generated,
+The GRP implementation analyzes Go, Rust, and JavaScript/TypeScript, including React. Generated,
 vendored, and minified files are skipped. Findings have versioned JSON schemas
 and deterministic ordering, so agents can compare results across runs.
 
@@ -80,8 +82,8 @@ agent can use `girl capabilities` to discover commands and options as JSON.
 | Prepare a context pack for an agent | `girl pack [path]` |
 | Run a local HTTP API | `girl serve --root .` |
 
-Run `girl <command> --help` for command options. GIRL emits plans in the
-[Grammar Refactoring Protocol (GRP)](docs/spec/grp-plan-format.md), which connects
+Run `girl <command> --help` for command options. The implementation emits plans in the
+[Grammar Refactoring Protocol (GRP)](docs/spec/core.md), which connects
 diagnostics, refactoring steps, and verification.
 
 ## Documentation
