@@ -10,12 +10,9 @@ jobs:
   opencode:
     if: |
       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
-      (
-      contains(github.event.comment.body, ' /oc') ||
-      startsWith(github.event.comment.body, '/oc') ||
-      contains(github.event.comment.body, ' /opencode') ||
-      startsWith(github.event.comment.body, '/opencode')
-      )
+      github.event.comment.user.type == 'User' &&
+      (github.event.comment.body == '/oc' || startsWith(github.event.comment.body, '/oc ') ||
+       github.event.comment.body == '/opencode' || startsWith(github.event.comment.body, '/opencode '))
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 60
     permissions:
@@ -24,10 +21,35 @@ jobs:
       pull-requests: write
       issues: write
     steps:
+      - name: Require write permission and reject fork pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          access=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.permission')
+          [[ "$access" == admin || "$access" == write ]]
+          pr=$(jq -r '.pull_request.number // (if .issue.pull_request then .issue.number else empty end)' "$GITHUB_EVENT_PATH")
+          if [[ -n "$pr" ]]; then
+            source=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.repo.full_name')
+            test "$source" = "$GITHUB_REPOSITORY"
+            count=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.changed_files')
+            [[ "$count" =~ ^[0-9]+$ ]] && (( count <= 3000 )) || exit 1
+            # Reject PRs that introduce agent instructions or change the guard itself.
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" |
+              jq -se --argjson count "$count" '
+                add | length == $count and all(.[];
+                  [.filename, .previous_filename] | map(select(. != null)) |
+                  all(.[]; test("(^|/)([.]?(skills?|agents?|claude|codex|cursor|opencode|gemini|windsurf|kilo|kilocode|kiro|cline|roo|copilot|pi|github)(/|[.]|$)|[.]?skills?-lock[.]json|[.]mcp[.]json|[.]cursorrules|[.]windsurfrules)"; "i") | not)
+                )' > /dev/null
+          fi
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+
+      - name: Verify committed agent inputs before starting OpenCode
+        uses: canadian-ai/.github/guard@459eea30a6b254b0450c04bfe77e5103fd438aba
 
       - name: Run opencode
         timeout-minutes: 55
