@@ -23,6 +23,11 @@ MINIMUM = {
     "actions/github-script": 8,
     "actions/cache": 5,
 }
+# Reviewed action.yml at this exact checkout v6 commit (runs.using: node24).
+# Keep action identity and major in the mapping so future minimums still apply.
+REVIEWED_MAJORS = {
+    ("actions/checkout", "d23441a48e516b6c34aea4fa41551a30e30af803"): 6,
+}
 USE = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^\s'\"#]+)", re.M)
 JOB = re.compile(r"^  ([a-zA-Z][\w-]*):\s*(?:#.*)?$", re.M)
 RUNS_ON = re.compile(r"^    runs-on:\s*(\S+)", re.M)
@@ -68,9 +73,10 @@ def scan(repo: Path) -> tuple[list[str], list[str], int]:
             action_name, ref = target.rsplit("@", 1)
             if action_name in MINIMUM:
                 match = PIN.match(ref)
-                if not match:
+                major = int(match.group(1)) if match else REVIEWED_MAJORS.get((action_name, ref))
+                if major is None:
                     errors.append(f"{label}: {target}: pin to an audited Node 24-compatible major (SHA must be reviewed separately)")
-                elif int(match.group(1)) < MINIMUM[action_name]:
+                elif major < MINIMUM[action_name]:
                     errors.append(f"{label}: {target} targets deprecated Node; use v{MINIMUM[action_name]} or newer")
             else:
                 warnings.append(f"{label}: unverified third-party action {target}; audit runs.using and transitive composite steps")

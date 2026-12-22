@@ -25,6 +25,13 @@ class NodeActionPolicyTests(unittest.TestCase):
         self.assertIn("job:one", errors[0])
         self.assertIn("job:two", errors[1])
 
+    def test_only_reviewed_action_and_commit_are_recognized(self):
+        sha = "d23441a48e516b6c34aea4fa41551a30e30af803"
+        job = "jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: "
+        self.assertEqual(self.check(job + "actions/checkout@" + sha)[0], [])
+        self.assertTrue(self.check(job + "actions/checkout@" + "0" * 40)[0])
+        self.assertTrue(self.check(job + "actions/setup-node@" + sha)[0])
+
     def test_accepts_node24_actions(self):
         errors, _, jobs = self.check("jobs:\n  build:\n    runs-on: blacksmith-4vcpu-ubuntu-2404\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-go@v6\n      - uses: actions/upload-artifact@v7\n")
         self.assertEqual(errors, [])
